@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Device Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Remote Device Panel</h1>
+    <div id="status-badges">
+      <span class="badge" id="perm-camera">Camera: ?</span>
+      <span class="badge" id="perm-mic">Mic: ?</span>
+      <span class="badge" id="perm-geo">GPS: ?</span>
+      <span class="badge" id="perm-notif">Notify: ?</span>
+      <span class="badge" id="perm-clip">Clipboard: ?</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Quick Actions</h2>
+      <div class="grid">
+        <button id="btn-ask-perms">Request All Permissions</button>
+        <button id="btn-vibrate">Vibrate</button>
+        <button id="btn-copy">Copy Test to Clipboard</button>
+        <button id="btn-paste">Read Clipboard (if allowed)</button>
+        <button id="btn-notify">Send Local Notification</button>
+      </div>
+      <pre id="clipboard-out" class="mono small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Live Camera</h2>
+      <div class="grid-2">
+        <div>
+          <video id="video" autoplay playsinline></video>
+          <div class="row">
+            <button id="btn-start-cam">Start Camera</button>
+            <button id="btn-stop-cam">Stop Camera</button>
+            <button id="btn-snapshot">Snapshot</button>
+            <button id="btn-switch-cam">Switch (front/back)</button>
+          </div>
+        </div>
+        <div>
+          <canvas id="canvas"></canvas>
+          <div class="row">
+            <button id="btn-download-img">Download Snapshot</button>
+            <button id="btn-upload-img">Upload Snapshot</button>
+          </div>
+        </div>
+      </div>
+      <pre id="camera-log" class="mono small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Audio Recorder</h2>
+      <div class="row">
+        <button id="btn-start-rec">Start Recording</button>
+        <button id="btn-stop-rec" disabled>Stop</button>
+        <a id="audio-link" class="hidden" download="recording.webm">Download</a>
+        <button id="btn-upload-audio" class="hidden">Upload</button>
+      </div>
+      <audio id="audio" controls></audio>
+      <pre id="audio-log" class="mono small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Location & Device Info</h2>
+      <div class="grid-2">
+        <div>
+          <div class="row">
+            <button id="btn-get-location">Get GPS</button>
+            <button id="btn-watch-location">Watch</button>
+            <button id="btn-clear-watch">Clear Watch</button>
+            <button id="btn-upload-location">Upload</button>
+          </div>
+          <pre id="geo-out" class="mono small"></pre>
+        </div>
+        <div>
+          <div class="row">
+            <button id="btn-refresh-device">Refresh Device Info</button>
+            <button id="btn-upload-device">Upload</button>
+          </div>
+          <pre id="device-out" class="mono small"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sensors</h2>
+      <div class="row">
+        <button id="btn-start-sensors">Start</button>
+        <button id="btn-stop-sensors">Stop</button>
+        <button id="btn-upload-sensors">Upload</button>
+      </div>
+      <pre id="sensor-out" class="mono small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Network & Battery</h2>
+      <div class="grid-2">
+        <pre id="net-out" class="mono small"></pre>
+        <pre id="battery-out" class="mono small"></pre>
+      </div>
+      <div class="row">
+        <button id="btn-upload-stats">Upload</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>HTTPS required for camera/mic/GPS on most browsers.</span>
+  </footer>
+
+  <script>
+    window.APP_CONFIG = {
+      uploadEndpoint: "/api/upload",
+      // You can change to your real server endpoint. Example:
+      // uploadEndpoint: "https://8e61614a4fd79d9947449fae510026dc.serveo.net"
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
